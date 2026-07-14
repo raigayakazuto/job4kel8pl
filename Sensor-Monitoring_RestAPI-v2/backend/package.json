@@ -1,0 +1,19 @@
+{
+  "name": "sensor-monitoring-backend-v2",
+  "version": "2.0.0",
+  "description": "REST API untuk Monitoring Sensor - Versi Baru Telmetri v1",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": ["sensor", "monitoring", "rest-api", "express"],
+  "author": "gue",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

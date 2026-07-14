@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Telemetry Monitoring v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <i class="fas fa-bolt header-icon"></i>
+                <div>
+                    <h1 class="header-title">Telemetry Node Monitor</h1>
+                    <p class="header-subtitle">v2 Architecture System Engine</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="server-status" id="serverStatus">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">Engine Offline</span>
+                </div>
+                <div class="last-update" id="lastUpdate">
+                    <i class="far fa-clock"></i>
+                    <span>--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="main-content">
+            
+            <!-- Ringkasan -->
+            <div class="summary-bar">
+                <div class="summary-item">
+                    <i class="fas fa-server"></i>
+                    <span>Metrics Monitored: <strong>3 Active</strong></span>
+                </div>
+                <div class="summary-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>API Core: <strong>v1/telemetry</strong></span>
+                </div>
+                <div class="summary-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>System Alerts: <strong id="alertCount">0</strong></span>
+                </div>
+            </div>
+
+            <!-- Grid Card Sensor -->
+            <div class="sensor-grid">
+                
+                <!-- Card Sensor Suhu (metric: temperature) -->
+                <div class="sensor-card" data-sensor="suhu">
+                    <div class="card-header">
+                        <div class="sensor-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <span class="badge normal">Normal</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="sensor-info">
+                            <h3 class="sensor-name">Suhu Inti</h3>
+                            <span class="sensor-id">Metric Code: temperature</span>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value-number" id="valueSuhu">--</span>
+                            <span class="value-unit">°C</span>
+                        </div>
+                        <div class="sensor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Limit Range: 20 - 35 °C</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="far fa-history"></i>
+                                <span>Sync: <span id="timeSuhu">--</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Sensor Kelembapan (metric: humidity) -->
+                <div class="sensor-card" data-sensor="kelembapan">
+                    <div class="card-header">
+                        <div class="sensor-icon">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <span class="badge normal">Normal</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="sensor-info">
+                            <h3 class="sensor-name">Kelembapan Ruang</h3>
+                            <span class="sensor-id">Metric Code: humidity</span>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value-number" id="valueKelembapan">--</span>
+                            <span class="value-unit">%</span>
+                        </div>
+                        <div class="sensor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Limit Range: 30 - 90 %</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="far fa-history"></i>
+                                <span>Sync: <span id="timeKelembapan">--</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Sensor Tekanan (metric: pressure) -->
+                <div class="sensor-card" data-sensor="tekanan">
+                    <div class="card-header">
+                        <div class="sensor-icon">
+                            <i class="fas fa-compress-alt"></i>
+                        </div>
+                        <span class="badge normal">Normal</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="sensor-info">
+                            <h3 class="sensor-name">Tekanan Udara</h3>
+                            <span class="sensor-id">Metric Code: pressure</span>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value-number" id="valueTekanan">--</span>
+                            <span class="value-unit">hPa</span>
+                        </div>
+                        <div class="sensor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Limit Range: 980 - 1050 hPa</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="far fa-history"></i>
+                                <span>Sync: <span id="timeTekanan">--</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+                <p style="font-weight: 500; letter-spacing: 0.5px;">Menghubungkan ke API v1 Core Telemetry...</p>
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Telemetry Suite Engine | Upgrade REST API Architecture</p>
+        </footer>
+
+    </div>
+
+    <!-- Script JavaScript Terintegrasi -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
